@@ -1,0 +1,32 @@
+[package]
+name = "hql-lsp"
+version = "0.1.0"
+edition = "2021"
+authors = ["Diego Reis <el-yawd@proton.me>"]
+description = "Language Server Protocol implementation for HQL"
+license = "MIT"
+repository = "https://github.com/el-yawd/hql-lsp"
+
+[[bin]]
+name = "hql-lsp"
+path = "src/main.rs"
+
+[dependencies]
+# LSP framework
+tower-lsp = "0.20"
+tokio = { version = "1", features = ["full"] }
+
+# Tree-sitter parsing
+tree-sitter = "0.25"
+tree-sitter-hql = { path = "../tree-sitter-hql" }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Utilities
+dashmap = "6"
+ropey = "1.6"
+log = "0.4"
+env_logger = "0.11"
+thiserror = "2"
